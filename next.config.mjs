@@ -63,11 +63,6 @@ const nextConfig = {
         source: '/how-to-get-a-personal-loan-for-self-employed-without-income-proof',
         destination: '/blogs/how-to-get-a-personal-loan-for-self-employed-without-income-proof',
         permanent: true,
-      },
-      {
-        source: '/',
-        destination: 'https://www.rapidmoney.in/',
-        permanent: true,
       }
     ];
   },

@@ -9,8 +9,8 @@ Allow: /
 
 Disallow: /user-deletion
 Disallow: /jackpots/
-Disallow: https://www.rapidmoney.in/_next/image?url=https://rapidmoney.in/uploads/personal-loan-uses-beyond-emergencies-india.png&w=1920&q=75
-Disallow: https://www.rapidmoney.in/_next/image?url=https://rapidmoney.in/uploads/example‑personal‑loan‑eligibility.png&w=1920&q=75
+Disallow: https://www.rapidmoney.in/_next/image?url=https://www.rapidmoney.in/uploads/personal-loan-uses-beyond-emergencies-india.png&w=1920&q=75
+Disallow: https://www.rapidmoney.in/_next/image?url=https://www.rapidmoney.in/uploads/example‑personal‑loan‑eligibility.png&w=1920&q=75
 Disallow: https://www.rapidmoney.in/_next/image?url=https://web-backend.rapidmoney.in/uploads/your‑image‑filename.png&w=1920&q=75
 Disallow: /&
 Disallow: /$
