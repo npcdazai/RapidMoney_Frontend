@@ -271,12 +271,12 @@ const LendingPartners = ({ data }) => {
                               </span>
                               <br />
                               <span className="text-xs text-gray-500">
-                                (as on 31st October 2026)
+                                (as on 30th November 2026)
                               </span>
                             </td>
                             <td className="px-6 py-6 border-l border-gray-200">
                               <span className="text-lg font-semibold text-gray-900">
-                                ₹10,03,19,581
+                                ₹10,22,65,785
                               </span>
                             </td>
                           </tr>
