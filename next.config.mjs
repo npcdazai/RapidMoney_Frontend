@@ -65,7 +65,7 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: 'https://rapidmoney.in/',
+        source: '/',
         destination: 'https://www.rapidmoney.in/',
         permanent: true,
       }
