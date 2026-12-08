@@ -150,18 +150,6 @@ export default async function page() {
         "name": "Rapid Money"
       }
           },
-        {
-      "@type": "Person",
-      "name": "Ankur Chandra",
-      "jobTitle": "AVP-Products",
-              "image": "https://www.rapidmoney.in/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fankur2.59350f0d.png&w=1080&q=75",
-  "sameAs": "https://www.linkedin.com/in/ankurcs",
-      "url": "https://www.rapidmoney.in/about-us",
-      "worksFor": {
-        "@type": "Organization",
-        "name": "Rapid Money"
-      }
-          },
     {
       "@type": "Person",
       "name": "Amit Agashe",

@@ -310,12 +310,6 @@ const team = [
     linkedin: "https://www.linkedin.com/in/ashwani-manaktala-522349b/",
   },
   {
-    name: "Ankur Chandra",
-    title: "AVP-Products",
-    img: AnkurImg,
-    linkedin: "https://www.linkedin.com/in/ankurcs",
-  },
-  {
     name: "Amit Agashe",
     title: "AVP- Operations",
     img: AmitImg,
