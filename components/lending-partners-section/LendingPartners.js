@@ -276,7 +276,7 @@ const LendingPartners = ({ data }) => {
                             </td>
                             <td className="px-6 py-6 border-l border-gray-200">
                               <span className="text-lg font-semibold text-gray-900">
-                                ₹10,22,65,785
+                                ₹11,84,53,724
                               </span>
                             </td>
                           </tr>
