@@ -124,6 +124,26 @@ const iconMap = {
   address: RiMapPinLine,
 };
 
+const DLG_DISCLOSURES = {
+  ruloans: {
+    portfolioLabel: "Portfolio 1",
+    asOn: "(as on 30th November 2026)",
+    amount: "₹10,22,65,785",
+  },
+  fintree: {
+    portfolioLabel: "Portfolio 1",
+    asOn: "(as on 30th November 2026)",
+    amount: "₹11,84,53,724",
+  },
+};
+
+const getDlgDisclosure = (partner) => {
+  const serialized = JSON.stringify(partner).toLowerCase();
+  if (/ruloans|rfspl/.test(serialized)) return DLG_DISCLOSURES.ruloans;
+  if (/fintree/.test(serialized)) return DLG_DISCLOSURES.fintree;
+  return null;
+};
+
 const LendingPartners = ({ data }) => {
   const titleRef = useScrollFadeIn();
   const logoRef = useScrollFadeIn();
@@ -135,9 +155,7 @@ const LendingPartners = ({ data }) => {
       <section className={`${styles.section} pt-28`}>
         <div className="container mx-auto">
           {data?.map((partner, i) => {
-            const isRuloans = JSON.stringify(partner)
-              .toLowerCase()
-              .match(/ruloans|rfspl/);
+            const dlgDisclosure = getDlgDisclosure(partner);
 
             return (
               <div key={i} className="mb-14">
@@ -239,8 +257,8 @@ const LendingPartners = ({ data }) => {
                   </div>
                 </div>
 
-                {/* DLG Disclosure Section — shown below Ruloans */}
-                {isRuloans && (
+                {/* DLG Disclosure Section — shown below Ruloans and Fintree */}
+                {dlgDisclosure && (
                   <div className="mt-6 bg-[#afafb214] p-7 rounded-3xl">
                     <div className="flex items-center gap-3 mb-6">
                       <span className="inline-block w-1.5 h-7 rounded-full bg-lime-500" />
@@ -267,16 +285,16 @@ const LendingPartners = ({ data }) => {
                           <tr className="text-center hover:bg-gray-50 transition-colors">
                             <td className="px-6 py-6 text-gray-700">
                               <span className="font-medium text-gray-900">
-                                Portfolio 1
+                                {dlgDisclosure.portfolioLabel}
                               </span>
                               <br />
                               <span className="text-xs text-gray-500">
-                                (as on 30th November 2026)
+                                {dlgDisclosure.asOn}
                               </span>
                             </td>
                             <td className="px-6 py-6 border-l border-gray-200">
                               <span className="text-lg font-semibold text-gray-900">
-                                ₹11,84,53,724
+                                {dlgDisclosure.amount}
                               </span>
                             </td>
                           </tr>
