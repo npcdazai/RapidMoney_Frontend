@@ -1,5 +1,6 @@
 
 import endpoints from "@/constants/endpoints";
+import { getServerApiUrl } from "@/utils/serverApi";
 import { Suspense } from "react";
 import Loading from "../loading";
 import DynamicHead from "@/components/head/dynamicHead";
@@ -13,7 +14,7 @@ import { getStructuredDataScripts, schemaToJsonLd } from "@/utils/structuredData
 const getCMSPageBySlug = async () => {
   try {
     const response = await fetch(
-      process.env.NEXT_PUBLIC_API_URL +
+      getServerApiUrl() +
       endpoints.get_cms_page +
       "/refund-policy",
       {

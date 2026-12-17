@@ -1,4 +1,5 @@
 import React from "react";
+import { getServerApiUrl } from "@/utils/serverApi";
 import Link from "next/link";
 import Image from "next/image";
 import { Button, Col, Divider, Row } from "antd";
@@ -18,7 +19,7 @@ import endpoints from "@/constants/endpoints";
 const getCMSPageBySlug = async () => {
   try {
     const response = await fetch(
-      process.env.NEXT_PUBLIC_API_URL + endpoints.get_cms_page + "/footer",
+      getServerApiUrl() + endpoints.get_cms_page + "/footer",
       {
         cache: "no-store",
       }
@@ -227,7 +228,7 @@ export default Footer;
 // const getCMSPageBySlug = async () => {
 //   try {
 //     const response = await fetch(
-//       process.env.NEXT_PUBLIC_API_URL +
+//       getServerApiUrl() +
 //       endpoints.get_cms_page +
 //       "/footer",
 //       { next: { revalidate: 3600 } }

@@ -2,6 +2,7 @@
 // import termJson from "@/json/termConditions/term.json"
 
 import TermCondition from "@/components/term-conditions/TermCondition";
+import { getServerApiUrl } from "@/utils/serverApi";
 import homePageData from "@/json/homepage/home.json";
 import { Suspense } from "react";
 import Loading from "../loading";
@@ -19,7 +20,7 @@ const header = homePageData.header;
 const getCMSPageBySlug = async () => {
   try {
     const response = await fetch(
-      process.env.NEXT_PUBLIC_API_URL +
+      getServerApiUrl() +
       endpoints.get_cms_page +
       "/term-conditions",
       {

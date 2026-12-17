@@ -1,4 +1,5 @@
 import ContactUsForm from "@/components/contact-us-form/ContactUsForm";
+import { getServerApiUrl } from "@/utils/serverApi";
 import Header from "@/components/head/head";
 import contactData from "@/json/contactus/contactus.json";
 import React, { Suspense } from "react";
@@ -18,7 +19,7 @@ const header = homePageData.header;
 const getCMSPageBySlug = async () => {
   try {
     const response = await fetch(
-      process.env.NEXT_PUBLIC_API_URL + endpoints.get_cms_page + "/contact-us",
+      getServerApiUrl() + endpoints.get_cms_page + "/contact-us",
       {
         cache: "no-store",
       }

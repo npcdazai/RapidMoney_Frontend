@@ -1,4 +1,5 @@
 import BlogListing from "@/components/blogs/BlogListing";
+import { getServerApiUrl } from "@/utils/serverApi";
 import Header from "@/components/head/head";
 import React, { Suspense } from "react";
 import homePageData from "@/json/homepage/home.json";
@@ -17,7 +18,7 @@ const header = homePageData.header;
 async function getBlogPagePayload() {
   try {
     const cmsResponse = await fetch(
-      process.env.NEXT_PUBLIC_API_URL + endpoints.get_cms_page + "/blogs",
+      getServerApiUrl() + endpoints.get_cms_page + "/blogs",
       { cache: "no-store" }
     );
     const cmsData = await cmsResponse.json();
@@ -28,7 +29,7 @@ async function getBlogPagePayload() {
 
   try {
     const response = await fetch(
-      process.env.NEXT_PUBLIC_API_URL +
+      getServerApiUrl() +
         (endpoints.get_blogs_seo || endpoints.get_blogs),
       { cache: "no-store" }
     );

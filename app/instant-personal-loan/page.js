@@ -1,4 +1,5 @@
 import React, { Suspense } from "react";
+import { getServerApiUrl } from "@/utils/serverApi";
 // import Header from "@/components/head/head";
 // import homePageData from "@/json/homepage/home.json";
 import PromoSection from "@/components/promo-section/promoWrapper";
@@ -49,7 +50,7 @@ const fallbackFaqSchema = {
 const getCMSPageBySlug = async () => {
   try {
     const response = await fetch(
-      process.env.NEXT_PUBLIC_API_URL + endpoints.get_cms_page + "/product",
+      getServerApiUrl() + endpoints.get_cms_page + "/product",
       {
         cache: "no-store",
       }

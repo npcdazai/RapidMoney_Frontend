@@ -1,4 +1,5 @@
 import AboutHero from "@/components/about-hero-section/aboutHero";
+import { getServerApiUrl } from "@/utils/serverApi";
 import React, { Suspense } from "react";
 // import content from "@/json/aboutus/aboutus.json";
 import AboutSlider from "@/components/about-slider-section/aboutSlider";
@@ -22,7 +23,7 @@ export const dynamic = "force-dynamic";
 const getCMSPageBySlug = async () => {
   try {
     const response = await fetch(
-      process.env.NEXT_PUBLIC_API_URL + endpoints.get_cms_page + "/about-us",
+      getServerApiUrl() + endpoints.get_cms_page + "/about-us",
       {
         cache: "no-store",
       }

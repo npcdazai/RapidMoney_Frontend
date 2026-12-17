@@ -1,4 +1,5 @@
 import CareerSection from "@/components/career-section/CareerSection";
+import { getServerApiUrl } from "@/utils/serverApi";
 // import Header from "@/components/head/head";
 import JobOpening from "@/components/job-openings/JobOpening";
 import LifeAtRapidMoney from "@/components/life-at-rapidmoney/LifeAtRapidMoney";
@@ -23,7 +24,7 @@ export const dynamic = 'force-dynamic';
 const getCMSPageBySlug = async () => {
   try {
     const response = await fetch(
-      process.env.NEXT_PUBLIC_API_URL +
+      getServerApiUrl() +
       endpoints.get_cms_page +
       "/career",
       {

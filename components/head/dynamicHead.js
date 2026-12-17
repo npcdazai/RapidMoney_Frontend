@@ -1,4 +1,5 @@
 import Loading from "@/app/loading";
+import { getServerApiUrl } from "@/utils/serverApi";
 import Header from "@/components/head/head";
 
 import endpoints from "@/constants/endpoints";
@@ -8,7 +9,7 @@ import { Suspense } from "react";
 const getCMSPageBySlug = async () => {
   try {
     const response = await fetch(
-      process.env.NEXT_PUBLIC_API_URL +
+      getServerApiUrl() +
       endpoints.get_cms_page +
       "/header",
       {

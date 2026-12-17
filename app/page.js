@@ -1,6 +1,7 @@
 // import Header from "@/components/head/head";
 // import HeroSection from "@/components/hero-section/heroSection";
 import PromoSection from "@/components/promo-section/promoWrapper";
+import { getServerApiUrl } from "@/utils/serverApi";
 // import Image from "next/image";
 // import homePageData from "@/json/homepage/home.json";
 
@@ -37,7 +38,7 @@ import { getStructuredDataScripts, schemaToJsonLd } from "@/utils/structuredData
 const getCMSPageBySlug = async () => {
   try {
     const response = await fetch(
-      process.env.NEXT_PUBLIC_API_URL + endpoints.get_cms_page + "/home",
+      getServerApiUrl() + endpoints.get_cms_page + "/home",
       {
         cache: "no-store",
       }
@@ -58,7 +59,7 @@ const getCMSPageBySlug = async () => {
 const getDynamicBlogs = async () => {
   try {
     const response = await fetch(
-      process.env.NEXT_PUBLIC_API_URL + endpoints.get_blogs,
+      getServerApiUrl() + endpoints.get_blogs,
       {
         cache: "no-store",
       }

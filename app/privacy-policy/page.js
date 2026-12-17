@@ -1,4 +1,5 @@
 import Header from "@/components/head/head";
+import { getServerApiUrl } from "@/utils/serverApi";
 import PrivacyPolicy from "@/components/privacy-policy/PrivacyPolicy";
 import endpoints from "@/constants/endpoints";
 import homePageData from "@/json/homepage/home.json";
@@ -18,7 +19,7 @@ const header = homePageData.header;
 const getCMSPageBySlug = async () => {
   try {
     const response = await fetch(
-      process.env.NEXT_PUBLIC_API_URL +
+      getServerApiUrl() +
       endpoints.get_cms_page +
       "/privacy-policy",
       {

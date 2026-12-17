@@ -1,4 +1,5 @@
 import React, { Suspense } from "react";
+import { getServerApiUrl } from "@/utils/serverApi";
 import FaqSection from "@/components/faqs/faq-section";
 import endpoints from "@/constants/endpoints";
 import Loading from "../loading";
@@ -19,7 +20,7 @@ async function getFaqPagePayload() {
 
   try {
     const cmsResponse = await fetch(
-      process.env.NEXT_PUBLIC_API_URL + endpoints.get_cms_page + "/faq",
+      getServerApiUrl() + endpoints.get_cms_page + "/faq",
       { cache: "no-store" }
     );
     const cmsData = await cmsResponse.json();
@@ -30,7 +31,7 @@ async function getFaqPagePayload() {
 
   try {
     const cmsResponse = await fetch(
-      process.env.NEXT_PUBLIC_API_URL + endpoints.get_cms_page + "/faqs",
+      getServerApiUrl() + endpoints.get_cms_page + "/faqs",
       { cache: "no-store" }
     );
     const cmsData = await cmsResponse.json();

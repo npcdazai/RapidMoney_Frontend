@@ -1,5 +1,6 @@
 // import Header from '@/components/head/head'
 import React, { Suspense } from 'react'
+import { getServerApiUrl } from "@/utils/serverApi";
 // import homePageData from "@/json/homepage/home.json";
 // import partnerData from "@/json/partner/partner.json"
 import LendingPartners from '@/components/lending-partners-section/LendingPartners';
@@ -20,7 +21,7 @@ import { getStructuredDataScripts, schemaToJsonLd } from "@/utils/structuredData
 const getCMSPageBySlug = async () => {
   try {
     const response = await fetch(
-      process.env.NEXT_PUBLIC_API_URL +
+      getServerApiUrl() +
       endpoints.get_cms_page +
       "/lending-partners",
       {

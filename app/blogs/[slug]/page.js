@@ -1,4 +1,5 @@
 import Header from "@/components/head/head";
+import { getServerApiUrl } from "@/utils/serverApi";
 import React, { Suspense } from "react";
 import homePageData from "@/json/homepage/home.json";
 import BlogDetails from "@/components/blog-details-section/BlogDetails";
@@ -18,7 +19,7 @@ const promo = homePageData.promoSection;
 const getBlog = async (slug) => {
   try {
     const response = await fetch(
-      process.env.NEXT_PUBLIC_API_URL +
+      getServerApiUrl() +
       endpoints.get_blogs_by_slug +
       `/${slug}`,
       {
