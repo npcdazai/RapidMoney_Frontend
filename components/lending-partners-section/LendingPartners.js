@@ -135,12 +135,18 @@ const DLG_DISCLOSURES = {
     asOn: "(as on 30th November 2026)",
     amount: "₹11,84,53,724",
   },
+  emkay: {
+    portfolioLabel: "Portfolio 1",
+    asOn: "(as on 30th November 2026)",
+    amount: "₹1,05,80,110",
+  },
 };
 
 const getDlgDisclosure = (partner) => {
   const serialized = JSON.stringify(partner).toLowerCase();
   if (/ruloans|rfspl/.test(serialized)) return DLG_DISCLOSURES.ruloans;
   if (/fintree/.test(serialized)) return DLG_DISCLOSURES.fintree;
+  if (/emkay/.test(serialized)) return DLG_DISCLOSURES.emkay;
   return null;
 };
 
