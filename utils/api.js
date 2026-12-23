@@ -1,11 +1,12 @@
 import { message } from "antd";
 import axios from "axios";
 import Cookies from "js-cookie";
+import { getServerApiUrl } from "@/utils/serverApi";
 
 const apiInstance = axios.create({
   baseURL:
     typeof window === "undefined"
-      ? process.env.INTERNAL_API_URL || process.env.NEXT_PUBLIC_API_URL
+      ? getServerApiUrl()
       : process.env.NEXT_PUBLIC_API_URL,
 });
 

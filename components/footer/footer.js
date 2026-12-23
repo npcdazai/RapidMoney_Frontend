@@ -36,6 +36,7 @@ const Footer = async () => {
   const {
     company_links = [],
     product_links = [],
+    bureau_disputes_links = [],
     copyright = {},
     social_link = {},
     support = {},
@@ -63,7 +64,7 @@ const Footer = async () => {
     <footer className={`pt-10 pb-6 ${styles.section} dark-bg`}>
       <div className="container mx-auto md:pb-8 pb-6">
         <Row gutter={[24, 24]}>
-          <Col xl={8} xs={24}>
+          <Col xl={7} xs={24}>
             <div>
               <div className="flex gap-1 flex-col">
                 <Link href="/">
@@ -119,9 +120,9 @@ const Footer = async () => {
             </div>
           </Col>
 
-          <Col xs={0} lg={0} xl={3} />
+          <Col xs={0} lg={0} xl={1} />
 
-          <Col xs={12} md={8} xl={4}>
+          <Col xs={12} md={6} xl={3}>
             <h4 className={`${styles.footerHeader} xl:pb-7 pb-4`}>Company</h4>
             {company_links.map((link, i) => (
               <Link
@@ -134,7 +135,7 @@ const Footer = async () => {
             ))}
           </Col>
 
-          <Col xs={12} md={8} xl={4}>
+          <Col xs={12} md={6} xl={4}>
             <h4 className={`${styles.footerHeader} xl:pb-7 pb-4`}>Policies</h4>
             {product_links.map((link, i) => (
               <Link
@@ -147,7 +148,28 @@ const Footer = async () => {
             ))}
           </Col>
 
-          <Col xs={24} md={8} xl={5}>
+          <Col xs={12} md={6} xl={4}>
+            <h4 className={`${styles.footerHeader} xl:pb-7 pb-4`}>
+              Bureau Disputes
+            </h4>
+            {bureau_disputes_links.map((link, i) => (
+              <Link
+                key={i}
+                href={link.redirect_path || "#"}
+                target={link.link_type === "external" ? "_blank" : undefined}
+                rel={
+                  link.link_type === "external"
+                    ? "noopener noreferrer"
+                    : undefined
+                }
+                className={styles.footerLink}
+              >
+                {link.link_name}
+              </Link>
+            ))}
+          </Col>
+
+          <Col xs={24} md={6} xl={5}>
             <h4 className={`${styles.footerHeader} xl:pb-7 pb-4`}>Support</h4>
             {support?.description && (
               <p className={styles.contactDesc}>{support.description}</p>
