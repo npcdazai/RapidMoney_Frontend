@@ -28,7 +28,7 @@ const getCMSPageBySlug = async () => {
   } catch (error) {
     console.error("API call failed: ", error);
     return null;
-  }  
+  }
 };
 
 const Footer = async () => {
@@ -150,7 +150,7 @@ const Footer = async () => {
 
           <Col xs={12} md={6} xl={4}>
             <h4 className={`${styles.footerHeader} xl:pb-7 pb-4`}>
-              Bureau Disputes
+              Dispute Portals
             </h4>
             {bureau_disputes_links.map((link, i) => (
               <Link
