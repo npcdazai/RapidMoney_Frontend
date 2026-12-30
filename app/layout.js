@@ -16,6 +16,8 @@ import AppLayout from "@/components/layout/AppLayout";
 import Script from "next/script";
 import ScrollToTop from "@/components/ScrollToTop";
 import StickyApplyStrip from "@/components/StickyApplyStrip";
+import endpoints from "@/constants/endpoints";
+import { getServerApiUrl } from "@/utils/serverApi";
 
 const notoSans = Noto_Sans({
   subsets: ["latin"],
@@ -38,11 +40,64 @@ export const metadata = {
     "Rapid-Money is a fast, secure, and reliable digital loan platform that helps you get personal and business loans with minimal documentation and instant approvals. Trusted by thousands for hassle-free financing.",
 };
 
-export default function RootLayout({ children }) {
-  const antdConfig = config(notoSans.style.fontFamily);
+const CSS_VAR_MAP = {
+  primaryColor: "--primary-color",
+  secondaryColor: "--secondary-color",
+  primaryBtnColor: "--primary-btn-color",
+  secondaryBtnColor: "--secondary-btn-color",
+  primaryDropShadow: "--primary-drop-shadow",
+  purpleColor: "--purple-color",
+  background: "--background",
+  foreground: "--foreground",
+  transparentBg: "--transparent-bg",
+  darkBg: "--dark-bg",
+  headingTextColor: "--heading-text-color",
+  contentTextColor: "--content-text-color",
+  borderColor: "--border-color",
+};
+
+const getActiveTheme = async () => {
+  try {
+    const baseUrl = getServerApiUrl();
+    if (!baseUrl) return null;
+    const response = await fetch(`${baseUrl}${endpoints.get_active_theme}`, {
+      cache: "no-store",
+    });
+    if (!response.ok) return null;
+    const data = await response.json();
+    return data?.data || null;
+  } catch (error) {
+    console.error("Active theme fetch failed:", error);
+    return null;
+  }
+};
+
+const buildThemeCss = (theme) => {
+  if (!theme) return "";
+  const colors = theme.colors || {};
+  const varEntries = Object.entries(CSS_VAR_MAP)
+    .filter(([key]) => Boolean(colors[key]))
+    .map(([key, cssVar]) => `${cssVar}: ${colors[key]};`);
+
+  const rootBlock =
+    varEntries.length > 0 ? `:root { ${varEntries.join(" ")} }` : "";
+  const customCss = theme.tokens?.customCss || "";
+  return `${rootBlock}\n${customCss}`.trim();
+};
+
+export default async function RootLayout({ children }) {
+  const activeTheme = await getActiveTheme();
+  const themeCss = buildThemeCss(activeTheme);
+  const antdConfig = config(notoSans.style.fontFamily, activeTheme);
   return (
     <html lang="en">
       <head>
+        {themeCss && (
+          <style
+            id="dynamic-theme-vars"
+            dangerouslySetInnerHTML={{ __html: themeCss }}
+          />
+        )}
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':

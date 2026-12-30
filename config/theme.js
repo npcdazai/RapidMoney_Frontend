@@ -1,9 +1,14 @@
-const config = (fontFamily)=>({
+const config = (fontFamily, activeTheme) => {
+  const primaryColor = activeTheme?.colors?.primaryColor || "#79CA00";
+  const borderRadius = activeTheme?.tokens?.borderRadius ?? 12;
+  const buttonBorderRadius = activeTheme?.tokens?.buttonBorderRadius ?? 8;
+
+  return ({
   "token": {
-    "borderRadius": 12,
+    "borderRadius": borderRadius,
     "fontSize": 14,
    fontFamily,
-    "colorPrimary": "#79CA00"
+    "colorPrimary": primaryColor
   },
   "components": {
     "Input": {
@@ -15,8 +20,8 @@ const config = (fontFamily)=>({
     },
     "Button": {
       "primaryShadow": "none",
-      "colorPrimary": "#79CA00",
-      "borderRadius": 8,
+      "colorPrimary": primaryColor,
+      "borderRadius": buttonBorderRadius,
       "paddingInline": 16,
       "contentFontSize": 14,
       "fontWeight": 500
@@ -79,6 +84,7 @@ const config = (fontFamily)=>({
       "lineWidthBold": 4
     }
   }
-})
+});
+};
 
 export default config
