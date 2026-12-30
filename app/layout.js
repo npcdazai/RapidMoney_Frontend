@@ -16,6 +16,7 @@ import AppLayout from "@/components/layout/AppLayout";
 import Script from "next/script";
 import ScrollToTop from "@/components/ScrollToTop";
 import StickyApplyStrip from "@/components/StickyApplyStrip";
+import ThemeDecorations from "@/components/ThemeDecorations";
 import endpoints from "@/constants/endpoints";
 import { getServerApiUrl } from "@/utils/serverApi";
 
@@ -149,6 +150,7 @@ gtag('config', 'G-GTC8M3645P');`}
   `}
         </Script>
         <UserProvider>
+          <ThemeDecorations decorations={activeTheme?.tokens?.decorations} />
           <AntdRegistry>
             <ConfigProvider theme={antdConfig}>
               {/* <Header /> */}
