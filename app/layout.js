@@ -150,7 +150,10 @@ gtag('config', 'G-GTC8M3645P');`}
   `}
         </Script>
         <UserProvider>
-          <ThemeDecorations decorations={activeTheme?.tokens?.decorations} />
+          <ThemeDecorations
+            decorations={activeTheme?.tokens?.decorations}
+            colors={activeTheme?.colors}
+          />
           <AntdRegistry>
             <ConfigProvider theme={antdConfig}>
               {/* <Header /> */}

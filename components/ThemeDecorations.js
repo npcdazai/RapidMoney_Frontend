@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Garland from "./Garland";
 
 const computeRemaining = (targetIso) => {
   if (!targetIso) return null;
@@ -17,72 +18,17 @@ const computeRemaining = (targetIso) => {
   return { days: pad(days), hrs: pad(hrs), min: pad(min), sec: pad(sec) };
 };
 
-const StringLightsGarland = () => {
-  const bulbs = Array.from({ length: 24 }, (_, i) => i);
-  return (
-    <div
-      aria-hidden="true"
-      style={{
-        position: "fixed",
-        top: 0,
-        left: 0,
-        right: 0,
-        height: 28,
-        pointerEvents: "none",
-        zIndex: 60,
-        overflow: "hidden",
-      }}
-    >
-      <svg
-        width="100%"
-        height="28"
-        viewBox="0 0 1200 28"
-        preserveAspectRatio="none"
-        style={{ display: "block" }}
-      >
-        <path
-          d="M0,4 Q75,22 150,4 T300,4 T450,4 T600,4 T750,4 T900,4 T1050,4 T1200,4"
-          fill="none"
-          stroke="#4C1D95"
-          strokeWidth="1.5"
-          strokeOpacity="0.65"
-        />
-        {bulbs.map((i) => {
-          const x = 25 + i * 50;
-          const isGold = i % 2 === 0;
-          const y = i % 3 === 1 ? 14 : 11;
-          return (
-            <g key={i}>
-              <circle
-                cx={x}
-                cy={y}
-                r="6"
-                fill={isGold ? "#FDE68A" : "#DDD6FE"}
-                opacity="0.45"
-              />
-              <ellipse
-                cx={x}
-                cy={y}
-                rx="3.2"
-                ry="4.5"
-                fill={isGold ? "#F59E0B" : "#7C3AED"}
-              />
-            </g>
-          );
-        })}
-      </svg>
-    </div>
-  );
-};
-
-export default function ThemeDecorations({ decorations }) {
+export default function ThemeDecorations({ decorations, colors }) {
   const pathname = usePathname();
   const [countdown, setCountdown] = useState(null);
 
   const isEnabled = Boolean(decorations?.enabled);
   const showStringLights = Boolean(decorations?.showStringLights);
   const scope = decorations?.scope || "all";
+  const garlandScope = decorations?.garlandScope || scope;
   const inScope = scope === "all" || (scope === "home" && pathname === "/");
+  const inGarlandScope =
+    garlandScope === "all" || (garlandScope === "home" && pathname === "/");
   const countdownTarget = decorations?.countdownTarget?.trim() || "";
 
   useEffect(() => {
@@ -97,7 +43,10 @@ export default function ThemeDecorations({ decorations }) {
     return () => clearInterval(timer);
   }, [isEnabled, inScope, countdownTarget]);
 
-  if (!inScope || (!isEnabled && !showStringLights)) return null;
+  const showBanner = Boolean(isEnabled && inScope);
+  const showGarland = Boolean(showStringLights && inGarlandScope);
+
+  if (!showBanner && !showGarland) return null;
 
   const bannerImageUrl =
     decorations?.bannerImage?.[0]?.url || decorations?.bannerImageUrl || "";
@@ -297,8 +246,14 @@ export default function ThemeDecorations({ decorations }) {
 
   return (
     <>
-      {showStringLights && <StringLightsGarland />}
-      {wrappedBanner}
+      {showGarland && (
+        <Garland
+          decorations={decorations}
+          primaryColor={colors?.primaryColor}
+          heroColor={colors?.darkBg || "var(--dark-bg)"}
+        />
+      )}
+      {showBanner && wrappedBanner}
     </>
   );
 }
