@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Garland from "./Garland";
+import FallingSparkles from "./FallingSparkles";
 
 const computeRemaining = (targetIso) => {
   if (!targetIso) return null;
@@ -24,11 +25,15 @@ export default function ThemeDecorations({ decorations, colors }) {
 
   const isEnabled = Boolean(decorations?.enabled);
   const showStringLights = Boolean(decorations?.showStringLights);
+  const sparklesEnabled = Boolean(decorations?.sparklesEnabled);
   const scope = decorations?.scope || "all";
   const garlandScope = decorations?.garlandScope || scope;
+  const sparkleScope = decorations?.sparkleScope || scope;
   const inScope = scope === "all" || (scope === "home" && pathname === "/");
   const inGarlandScope =
     garlandScope === "all" || (garlandScope === "home" && pathname === "/");
+  const inSparkleScope =
+    sparkleScope === "all" || (sparkleScope === "home" && pathname === "/");
   const countdownTarget = decorations?.countdownTarget?.trim() || "";
 
   useEffect(() => {
@@ -45,8 +50,9 @@ export default function ThemeDecorations({ decorations, colors }) {
 
   const showBanner = Boolean(isEnabled && inScope);
   const showGarland = Boolean(showStringLights && inGarlandScope);
+  const showSparkles = Boolean(sparklesEnabled && inSparkleScope);
 
-  if (!showBanner && !showGarland) return null;
+  if (!showBanner && !showGarland && !showSparkles) return null;
 
   const bannerImageUrl =
     decorations?.bannerImage?.[0]?.url || decorations?.bannerImageUrl || "";
@@ -246,6 +252,12 @@ export default function ThemeDecorations({ decorations, colors }) {
 
   return (
     <>
+      {showSparkles && (
+        <FallingSparkles
+          decorations={decorations}
+          primaryColor={colors?.primaryColor}
+        />
+      )}
       {showGarland && (
         <Garland
           decorations={decorations}
