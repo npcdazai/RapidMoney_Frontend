@@ -14,6 +14,11 @@ export default function StickyApplyStrip() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Lets floating theme decorations move out of the way.
+  useEffect(() => {
+    document.documentElement.dataset.applyStrip = showStrip ? "open" : "closed";
+  }, [showStrip]);
+
   return (
     <div
       className={`fixed inset-x-0 bottom-0 z-50 px-3 pb-3 sm:px-5 sm:pb-5 transition-all duration-500 ease-out ${showStrip

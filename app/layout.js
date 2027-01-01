@@ -17,6 +17,8 @@ import Script from "next/script";
 import ScrollToTop from "@/components/ScrollToTop";
 import StickyApplyStrip from "@/components/StickyApplyStrip";
 import ThemeDecorations from "@/components/ThemeDecorations";
+import { SiteThemeProvider, ThemeAboveFooter } from "@/components/themes/SiteTheme";
+import { assetCss, resolveAssets } from "@/components/themes/assets";
 import endpoints from "@/constants/endpoints";
 import { getServerApiUrl } from "@/utils/serverApi";
 
@@ -73,7 +75,7 @@ const getActiveTheme = async () => {
   }
 };
 
-const buildThemeCss = (theme) => {
+const buildThemeCss = (theme, assets) => {
   if (!theme) return "";
   const colors = theme.colors || {};
   const varEntries = Object.entries(CSS_VAR_MAP)
@@ -83,12 +85,13 @@ const buildThemeCss = (theme) => {
   const rootBlock =
     varEntries.length > 0 ? `:root { ${varEntries.join(" ")} }` : "";
   const customCss = theme.tokens?.customCss || "";
-  return `${rootBlock}\n${customCss}`.trim();
+  return `${rootBlock}\n${assetCss(assets)}\n${customCss}`.trim();
 };
 
 export default async function RootLayout({ children }) {
   const activeTheme = await getActiveTheme();
-  const themeCss = buildThemeCss(activeTheme);
+  const themeAssets = resolveAssets(activeTheme?.theme_name, activeTheme?.assets);
+  const themeCss = buildThemeCss(activeTheme, themeAssets);
   const antdConfig = config(notoSans.style.fontFamily, activeTheme);
   return (
     <html lang="en">
@@ -150,6 +153,11 @@ gtag('config', 'G-GTC8M3645P');`}
   `}
         </Script>
         <UserProvider>
+          <SiteThemeProvider
+            themeName={activeTheme?.theme_name}
+            decoratePage={activeTheme?.decorate_page !== false}
+            assets={themeAssets}
+          >
           <ThemeDecorations
             decorations={activeTheme?.tokens?.decorations}
             colors={activeTheme?.colors}
@@ -162,12 +170,14 @@ gtag('config', 'G-GTC8M3645P');`}
               <ScrollToTop />
               <StickyApplyStrip />
               {/* </main> */}
+              <ThemeAboveFooter />
               <Footer />
               {/* <AppLayout>
                 {children}
               </AppLayout> */}
             </ConfigProvider>
           </AntdRegistry>
+          </SiteThemeProvider>
         </UserProvider>
       </body>
     </html>

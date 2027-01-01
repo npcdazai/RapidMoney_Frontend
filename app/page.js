@@ -20,6 +20,7 @@ import defaultSEO from "@/constants/defaultSEO";
 import { notFound } from "next/navigation";
 import Script from "next/script";
 import FaqSection from "@/components/faqs/faq-section";
+import { ThemeCards, ThemeHero, ThemeSection } from "@/components/themes/SiteTheme";
 import { getStructuredDataScripts, schemaToJsonLd } from "@/utils/structuredData";
 
 
@@ -428,19 +429,37 @@ export default async function Home() {
       <Suspense fallback={<Loading />}>
         <DynamicHead isDark={true} />
 
-        <HeroSwiperWrapper data={response?.data?.pageData?.heroSlides} />
-        <Benefits data={response?.data?.pageData?.benefitSection} />
-        <PersonalLoan data={response?.data?.pageData?.personalLoanSection} />
-        <LoanStep data={response?.data?.pageData?.loanStep} />
-        <PartnersSection data={response?.data?.pageData?.partnerSection} />
-        <NewsSection data={{
-          ...response?.data?.pageData?.newsSection,
-          relatedBlogsData: (blogsResponse?.data?.data || []).slice(0, 3)
-        }} />
+        <ThemeHero>
+          <HeroSwiperWrapper data={response?.data?.pageData?.heroSlides} />
+        </ThemeHero>
+        <ThemeSection name="benefits">
+          <ThemeCards>
+            <Benefits data={response?.data?.pageData?.benefitSection} />
+          </ThemeCards>
+        </ThemeSection>
+        <ThemeSection name="personal">
+          <PersonalLoan data={response?.data?.pageData?.personalLoanSection} />
+        </ThemeSection>
+        <ThemeSection name="steps">
+          <LoanStep data={response?.data?.pageData?.loanStep} />
+        </ThemeSection>
+        <ThemeSection name="partners">
+          <PartnersSection data={response?.data?.pageData?.partnerSection} />
+        </ThemeSection>
+        <ThemeSection name="news">
+          <NewsSection data={{
+            ...response?.data?.pageData?.newsSection,
+            relatedBlogsData: (blogsResponse?.data?.data || []).slice(0, 3)
+          }} />
+        </ThemeSection>
         {/* <FaqSection data={faqSteps} /> */}
 
-        <FaqSection data={response?.data?.pageData?.faqSection} />
-        <PromoSection />
+        <ThemeSection name="faq">
+          <FaqSection data={response?.data?.pageData?.faqSection} />
+        </ThemeSection>
+        <ThemeSection name="promo">
+          <PromoSection />
+        </ThemeSection>
       </Suspense>
     </>
   );

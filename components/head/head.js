@@ -20,6 +20,7 @@ import {
 import ResponsiveDrawer from "../responsive-drawer/ResponsiveDrawer";
 import { usePathname } from "next/navigation";
 import { normalizeHeaderMenus } from "@/utils/normalizeHeaderMenus";
+import { ThemeLogoDecor, ThemeNavDecor } from "@/components/themes/SiteTheme";
 
 const Header = ({ isDark = false, data }) => {
   const [open, setOpen] = useState(false);
@@ -100,9 +101,10 @@ const Header = ({ isDark = false, data }) => {
           ${!isAtTop ? styles.scrolled : ""}
         `}
     >
+      <ThemeNavDecor />
       <div className="container mx-auto flex justify-between items-center py-2">
         {/* Logo */}
-        <div className="">
+        <div className="relative">
           <Link href="/">
             <Image
               src={
@@ -118,6 +120,7 @@ const Header = ({ isDark = false, data }) => {
               className={`max-w-full h-auto object-contain ${styles.headerLogo}`}
             />
           </Link>
+          <ThemeLogoDecor />
         </div>
 
         <div className="flex items-center gap-5">
