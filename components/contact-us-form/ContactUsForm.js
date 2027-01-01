@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import { Col, Form, Input, Row, Alert, Checkbox } from "antd";
 import styles from "./contact-form.module.scss";
 import Image from "next/image";
+import Link from "next/link";
 import personImage from "./assets/personImage.png";
 import { RiMailLine, RiMapPinLine } from "react-icons/ri";
 import { GiPoliceOfficerHead } from "react-icons/gi";
@@ -165,13 +166,13 @@ const ContactUs = ({ data }) => {
                 <Form.Item>
                   <span className="text-xs text-gray-600">
                     By clicking Submit, you agree to our{" "}
-                    <a href="/term-conditions" style={{ color: "#1890ff" }}>
+                    <Link href="/term-conditions" style={{ color: "#1890ff" }}>
                       Terms of Service
-                    </a>{" "}
+                    </Link>{" "}
                     and that you have read our{" "}
-                    <a href="/privacy-policy" style={{ color: "#1890ff" }}>
+                    <Link href="/privacy-policy" style={{ color: "#1890ff" }}>
                       Privacy Policy
-                    </a>.
+                    </Link>.
                   </span>
                 </Form.Item>
 
