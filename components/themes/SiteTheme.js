@@ -42,6 +42,15 @@ const DESIGNS = {
     Section: dynamic(() => import("./sankranti/Section")),
     AboveFooter: dynamic(() => import("./sankranti/Skyline")),
   },
+  republic: {
+    Effects: dynamic(() => import("./republic/Effects"), { ssr: false }),
+    NavDecor: dynamic(() => import("./republic/NavDecor")),
+    LogoDecor: dynamic(() => import("./republic/LogoRosette")),
+    Hero: dynamic(() => import("./republic/HeroStage")),
+    Cards: dynamic(() => import("./republic/GoldCards")),
+    Section: dynamic(() => import("./republic/Section")),
+    AboveFooter: dynamic(() => import("./republic/Skyline")),
+  },
 };
 
 const SiteThemeContext = createContext({ slots: {}, assets: {} });

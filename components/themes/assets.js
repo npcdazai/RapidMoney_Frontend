@@ -38,6 +38,19 @@ const PICTURES = {
     "spool-roll",
     "skyline",
   ],
+  republic: [
+    "gate",
+    "jets",
+    "silk",
+    "jet",
+    "trail",
+    "logo",
+    "drape",
+    "marigold",
+    "drum",
+    "bugle",
+    "skyline",
+  ],
 };
 
 /** { picture: url } for a design, using the admin's replacements where set. */
