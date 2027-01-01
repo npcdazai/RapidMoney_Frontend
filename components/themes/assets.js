@@ -27,6 +27,17 @@ const PICTURES = {
     "gift",
     "skyline",
   ],
+  sankranti: [
+    "kite",
+    "kite-green",
+    "kite-saffron",
+    "logo",
+    "toran",
+    "tilgul",
+    "spool",
+    "spool-roll",
+    "skyline",
+  ],
 };
 
 /** { picture: url } for a design, using the admin's replacements where set. */

@@ -33,6 +33,15 @@ const DESIGNS = {
     Section: dynamic(() => import("./newyear-gold/Section")),
     AboveFooter: dynamic(() => import("./newyear-gold/Skyline")),
   },
+  sankranti: {
+    Effects: dynamic(() => import("./sankranti/Effects"), { ssr: false }),
+    NavDecor: dynamic(() => import("./sankranti/NavDecor")),
+    LogoDecor: dynamic(() => import("./sankranti/LogoKite")),
+    Hero: dynamic(() => import("./sankranti/HeroStage")),
+    Cards: dynamic(() => import("./sankranti/GoldCards")),
+    Section: dynamic(() => import("./sankranti/Section")),
+    AboveFooter: dynamic(() => import("./sankranti/Skyline")),
+  },
 };
 
 const SiteThemeContext = createContext({ slots: {}, assets: {} });

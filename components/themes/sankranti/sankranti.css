@@ -1,0 +1,119 @@
+/* ==========================================================================
+   RapidMoney × Makar Sankranti: paper kites over the site's own
+   black, green and gold with saffron. Everything is prefixed `sk-`.
+   Decoration never takes clicks.
+   ========================================================================== */
+
+/* ------------------------------------------------------------------ header */
+.sk-nav {
+  position: absolute; inset: 0 0 auto; height: 26px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='26'%3E%3Cpath d='M0 .5Q60 11 120 .5Q180 11 240 .5Q300 11 360 .5' fill='none' stroke='%23d9a441'/%3E%3Cg transform='translate(60 11) scale(.85)'%3E%3Cpath d='M0-7 6-1 0 7-6-1Z' fill='%23e3a93a'/%3E%3Cpath d='M0 5 3 10-3 10Z' fill='%23e3a93a'/%3E%3Cpath d='M0-7V7M-6-1Q0-7 6-1' fill='none' stroke='%23fff0cf' stroke-width='.8'/%3E%3C/g%3E%3Cg transform='translate(180 11) scale(.85)'%3E%3Cpath d='M0-7 6-1 0 7-6-1Z' fill='%23e8641b'/%3E%3Cpath d='M0 5 3 10-3 10Z' fill='%23e8641b'/%3E%3Cpath d='M0-7V7M-6-1Q0-7 6-1' fill='none' stroke='%23fff0cf' stroke-width='.8'/%3E%3C/g%3E%3Cg transform='translate(300 11) scale(.85)'%3E%3Cpath d='M0-7 6-1 0 7-6-1Z' fill='%2379ca00'/%3E%3Cpath d='M0 5 3 10-3 10Z' fill='%2379ca00'/%3E%3Cpath d='M0-7V7M-6-1Q0-7 6-1' fill='none' stroke='%23fff0cf' stroke-width='.8'/%3E%3C/g%3E%3C/svg%3E") 50% 0 repeat-x;
+}
+.sk-logo { position: absolute; left: -23px; top: -10px; width: 28px; pointer-events: none; animation: sk-pop 0.9s cubic-bezier(0.2, 0.9, 0.25, 1) 0.3s backwards; }
+.sk-logo img { display: block; width: 100%; height: auto; max-height: 38px; object-fit: contain; }
+@media (max-width: 639px) { .sk-logo { left: -11px; width: 22px; } }
+@keyframes sk-pop { from { opacity: 0; transform: translate(-14px, 22px) rotate(-40deg); } }
+
+/* -------------------------------------------------------------------- hero */
+.sk-stage { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; margin-top: -100px; }
+.sk-hero > section { margin-top: 0; }
+
+/* phones: a dark card after the hero */
+.sk-sky {
+  order: 2; position: relative; isolation: isolate; overflow: hidden; margin: 8px 12px 24px; padding: 26px 20px 30px; border-radius: 28px; color: #fff; text-align: center;
+  background: radial-gradient(90% 60% at 50% 38%, #17690a, transparent), var(--dark-bg);
+}
+.sk-panel { position: relative; display: flex; flex-direction: column-reverse; align-items: center; gap: 10px; }
+.sk-eyebrow { font-size: 27px; line-height: 1.15; font-weight: 800; letter-spacing: -0.025em; color: #ffd98a; text-wrap: balance; }
+.sk-title { margin-top: 8px; font-size: 16px; line-height: 1.4; font-weight: 600; text-wrap: balance; }
+.sk-title span { color: var(--primary-btn-color); }
+/* flown by useKiteFlight.js, turning about the knot of its string */
+.sk-kite { position: relative; width: 200px; transform-origin: 40.2% 17.9%; will-change: transform; }
+.sk-kite img { display: block; width: 100%; height: auto; aspect-ratio: 760 / 1100; object-fit: contain; filter: drop-shadow(0 18px 22px rgba(20, 8, 0, 0.45)); }
+.sk-string { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.sk-string path { stroke: #f6dca6; stroke-width: 1.3; }
+.sk-string .sk-glint { stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 0.05 1; animation: sk-glint 6s ease-in infinite; }
+.sk-spool { display: none; }
+/* the further away, the smaller, softer and hazier */
+.sk-far { position: absolute; inset: 0; z-index: -1; }
+.sk-far img { position: absolute; left: 8%; top: 40px; width: 58px; height: auto; object-fit: contain; filter: saturate(0.85); animation: sk-drift 7s ease-in-out -2s infinite; }
+.sk-far img:nth-child(2) { left: auto; right: 7%; top: 150px; width: 44px; animation-delay: -5s; filter: blur(0.6px) saturate(0.75); }
+.sk-far img:nth-child(n + 3) { display: none; }
+@keyframes sk-drift { 0%, 100% { transform: translate(-3px, 6px) rotate(-4deg); } 50% { transform: translate(5px, -9px) rotate(4deg); } }
+/* a glint runs up the string to the kite */
+@keyframes sk-glint { 0% { stroke-dashoffset: -1; } 55%, 100% { stroke-dashoffset: 0.06; } }
+
+/* Larger screens: one scene. The hero fills the stage from the very top and the
+   kites lie behind it. Its background is the carousel's own: the stage only
+   supplies the same dark colour underneath, so the kites show through.
+   --top is where the slide's own copy starts. */
+@media (min-width: 640px) {
+  .sk-stage { --top: 290px; display: block; background: var(--dark-bg); }
+  .sk-hero { position: relative; z-index: 1; }
+  .sk-hero > section, .sk-hero .hero-section-container { background-color: transparent; }
+  .sk-hero .hero-section-container { padding-top: var(--top); }
+  .sk-sky { position: absolute; inset: 0; margin: 0; padding: 100px 0 0; border-radius: 0; background: none; text-align: left; }
+  .sk-panel { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 32px; height: calc(var(--top) - 100px); }
+  .sk-greeting { padding-bottom: 44px; }
+  .sk-eyebrow { font-size: clamp(26px, 2.3vw, 36px); }
+  .sk-title { font-size: clamp(16px, 1.25vw, 20px); }
+  .sk-kite { flex: none; align-self: flex-start; width: 170px; margin: -14px 40px 0 0; }
+  .sk-far img { left: 56%; top: 118px; }
+  .sk-far img:nth-child(2) { right: 4%; top: 210px; }
+}
+/* slide copy on the left, picture on the right, the kite over its shoulder */
+@media (min-width: 1200px) {
+  .sk-stage { --top: clamp(236px, 17.5vw, 330px); }
+  /* The carousel's own line pattern and glow, unchanged but painted here: in the
+     slide they would lie over the kites and turn them green. Keep both in step
+     with components/hero-section/hero-section.module.scss. */
+  .sk-hero .hero-section-container::before, .sk-hero [class*="personImage"]::after { display: none; }
+  .sk-sky::before, .sk-sky::after { content: ""; position: absolute; z-index: -2; pointer-events: none; }
+  .sk-sky::before { inset: 0 0 0 auto; width: 100%; max-width: 1200px; background: url("../../hero-section/assets/heroClipPath.png") center / cover no-repeat; }
+  .sk-sky::after { left: calc(50% + 196px); bottom: 251px; width: 700px; height: 400px; transform: translate(-50%, 50%); background: var(--primary-drop-shadow); filter: blur(120px); opacity: 0.77; }
+  /* the kite takes the second coin's place */
+  .sk-hero .floating-image:nth-child(2) { display: none; }
+  .sk-kite { width: clamp(270px, 23vw, 430px); margin: -22px 0 0; }
+  .sk-spool { display: block; position: absolute; z-index: 2; left: 83.5%; bottom: 14px; width: clamp(170px, 15vw, 280px); height: auto; object-fit: contain; pointer-events: none; filter: drop-shadow(0 5px 6px rgba(0, 12, 0, 0.4)); }
+  .sk-far img { left: 47%; top: 120px; width: clamp(78px, 7vw, 130px); }
+  .sk-far img:nth-child(2) { right: auto; left: 60.5%; top: 104px; width: clamp(46px, 3.8vw, 72px); }
+  .sk-far img:nth-child(3) { display: block; left: 41%; top: 42%; width: 40px; animation-delay: -3s; filter: blur(1px) saturate(0.7); }
+  .sk-far img:nth-child(4) { display: block; left: 94%; top: 34%; width: 54px; animation-delay: -1s; filter: blur(0.8px) saturate(0.7); }
+}
+
+/* the spool once it is rolling: a strip of ten pictures, placed by useKiteFlight.js */
+.sk-roller, .sk-trail { display: none; position: fixed; left: 0; top: 0; z-index: 40; pointer-events: none; }
+.sk-roller { aspect-ratio: 420 / 312; background: var(--asset-spool-roll) 0 0 / 1000% 100% no-repeat; filter: drop-shadow(0 5px 6px rgba(0, 12, 0, 0.35)); will-change: transform; }
+.sk-trail { width: 100%; height: 100%; }
+.sk-trail path { stroke: #d98a35; stroke-width: 1.4; }
+/* one marker is enough */
+body:has(.sk-roller) .sk-climb { display: none; }
+
+/* the wider container moves the picture, and the glow with it */
+@media (min-width: 1600px) { .sk-sky::after { left: calc(50% + 221px); bottom: 284px; } }
+@media (min-width: 1601px) { .sk-sky::before { max-width: none; } }
+
+/* ------------------------------------------------------------------- cards */
+.sk-cards [class*="benefitsCard"] { box-shadow: 0 0 0 1px rgba(226, 170, 66, 0.55), 0 12px 32px -14px rgba(60, 110, 0, 0.35); }
+.sk-cards [class*="benefitsCard"]:hover { box-shadow: 0 0 0 1px rgba(232, 116, 27, 0.9), 0 18px 42px -14px rgba(60, 110, 0, 0.5); }
+
+/* ------------------------------------------------------------------- city */
+.sk-city { position: relative; height: 290px; overflow: hidden; pointer-events: none; background: linear-gradient(var(--dark-bg), #0a2606 55%, #3d3208 115%); }
+.sk-city img { position: absolute; left: 50%; bottom: 0; width: max(100%, 900px); max-width: none; height: auto; transform: translateX(-50%); }
+.sk-city p { position: absolute; inset: 8% 20px auto; text-align: center; color: #ffe7ad; font-size: clamp(19px, 2.5vw, 36px); line-height: 1.2; font-weight: 700; letter-spacing: -0.022em; text-wrap: balance; }
+@media (min-width: 640px) { .sk-city { height: clamp(320px, 33vw, 640px); } }
+
+/* ---------------------------------------------------------- scroll marker */
+.sk-climb { display: none; }
+@media (min-width: 1320px) {
+  .sk-climb { display: block; position: fixed; left: 14px; top: 110px; bottom: 120px; width: 46px; z-index: 40; pointer-events: none; opacity: 0; transition: opacity 0.4s; }
+  .sk-climb-run { position: absolute; inset: 0 4px 34px; clip-path: inset(0 -10px); }
+  .sk-climb-run::before { content: ""; position: absolute; left: 50%; bottom: 0; width: 1px; height: calc(var(--p, 0) * (100% - 40px) + 8px); background: #d9a441; transition: height 0.35s ease-out; }
+  .sk-climb-run img { position: absolute; left: 0; bottom: calc(var(--p, 0) * (100% - 40px)); width: 100%; height: auto; max-height: 50px; object-fit: contain; transition: bottom 0.35s ease-out; filter: drop-shadow(0 4px 5px rgba(0, 20, 0, 0.3)); }
+  .sk-climb-spool { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; max-height: 50px; object-fit: contain; }
+}
+
+/* ------------------------------------------------------- pause and calm down */
+html[data-newyear="paused"] :is(.sk-far img, .sk-glint) { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .sk-logo, .sk-far img { animation: none; } .sk-glint { display: none; } }
+@media print { .sk-roller, .sk-trail, .sk-nav, .sk-logo, .sk-climb, .sk-city { display: none; } }
