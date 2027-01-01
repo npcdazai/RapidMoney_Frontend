@@ -75,7 +75,7 @@ export default function HeroStage({ children }) {
         </div>
         <div className="ny-panel">
           <div>
-            <p className="ny-title">New year, new plans. <span>Get going.</span></p>
+            <p className="ny-title">New year, new plans. </p>
             <p className="ny-copy">Here&rsquo;s to fresh starts and goals within reach. Happy New Year from RapidMoney.</p>
           </div>
           <Countdown onMidnight={onMidnight} />

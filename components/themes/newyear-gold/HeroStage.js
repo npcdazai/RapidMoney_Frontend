@@ -68,7 +68,7 @@ export default function HeroStage({ children }) {
         <div className="yg-panel container mx-auto">
           <div className="yg-greeting">
             <p className="yg-eyebrow">Happy New Year</p>
-            <p className="yg-title">New year, new plans. <span>Get going.</span></p>
+            <p className="yg-title">New year, new plans.</p>
             <p className="yg-copy">Here&rsquo;s to fresh starts and goals within reach, from all of us at RapidMoney.</p>
             {counting && <Countdown onMidnight={onMidnight} />}
           </div>
